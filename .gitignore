@@ -1,0 +1,105 @@
+# ============================
+# PHP Project .gitignore
+# ============================
+
+# ----------------------------
+# Environment & Configuration
+# ----------------------------
+.env
+.env.*
+config.php
+dbconfig.php
+
+# ----------------------------
+# Dependencies / Packages
+# ----------------------------
+vendor/
+composer.lock
+
+# ----------------------------
+# System / OS files
+# ----------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ----------------------------
+# IDE / Editor directories
+# ----------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ----------------------------
+# Logs / Temp / Cache
+# ----------------------------
+*.log
+logs/
+tmp/
+cache/
+php_error.log
+"C:\\xampp\\php\\logs\\php_error_log"
+
+# ----------------------------
+# Uploads / Exported files
+# ----------------------------
+upload/
+fileexport/
+sharktank_fileupload/
+sharktank_document/
+example.xlsx
+
+# ----------------------------
+# Misc generated files
+# ----------------------------
+*.bak
+*.tmp
+*.old
+*.zip
+*.rar
+*.tar
+*.7z
+*.gz
+*.sql
+*.csv
+*.xlsx
+*.pdf
+*.jpg
+*.jpeg
+*.png
+*.gif
+
+# ----------------------------
+# Local test files (optional)
+# ----------------------------
+info.php
+phpinfo.php
+test*.php
+New folder/
+old/
+tmp/
+ssss/
+test22.php
+test33.php
+testss.php
+
+# ----------------------------
+# Security / Secrets
+# ----------------------------
+0E9909DA01CA67D958DB6F5DDE5AFEC0.txt
+4E1307AC6F6E51A5443C5719F861DCE5.txt
+
+# ----------------------------
+# Node (if frontend used)
+# ----------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ----------------------------
+# Build or compiled assets
+# ----------------------------
+dist/
+build/

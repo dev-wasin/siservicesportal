@@ -1,0 +1,6 @@
+FROM php:8.0-apache
+docker-php-ext-install
+RUN sed -i -E 's/Listen\s+80([^0-9]|$)/Listen 8080\1/g' /etc/apache2/ports.conf /etc/apache2/sites-available/*.conf /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf /etc/apache2/sites-enabled/*.conf
+
+RUN sed -i -E 's/(VirtualHost\s+.+)\:80([^0-9]|$)/\1:8080\2/g' /etc/apache2/ports.conf /etc/apache2/sites-available/*.conf /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf /etc/apache2/sites-enabled/*.conf
+COPY php_project/ /var/www/html

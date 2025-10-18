@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>::Register::</title>
+
+    <!-- Compiled and minified CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css"
+    />
+
+    <!-- Import Google Icon Font -->
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+
+    <!-- Import Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Set Style -->
+    <style>
+      body,
+      select,
+      button,
+      input {
+        font-family: "Kanit", sans-serif;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Start Container -->
+    <div class="container">
+      <!-- Start Header Content -->
+      <div class="row">
+        <div class="col s12 center-align">
+          <h5>ลงทะเบียนใช้งาน Line OA 3</h5>
+        </div>
+      </div>
+      <!-- End Header Content -->
+
+      <!-- Start Form Content -->
+      <div class="row">
+        <form id="Form_Register" class="col s12" autocomplete="off">
+          <!-- Start Check Customer Type -->
+          <p>
+            <label>
+              <input
+                class="with-gap"
+                name="type_register"
+                type="radio"
+                value="new_customer"
+                checked
+              />
+              <span style="margin-right: 24px">ลูกค้าใหม่</span>
+            </label>
+            <!-- </p>
+          <p> -->
+            <label>
+              <input class="with-gap" name="type_register" value="old_customer" type="radio" />
+              <span>ลูกค้าเดิม</span>
+            </label>
+            <label>
+              <input class="with-gap" name="type_register" value="employee" type="radio" />
+              <span>พนักงาน</span>
+            </label>
+          </p>
+          <!-- End Check Customer Type -->
+
+          <!-- Start Select Car Years -->
+          <label id="label_id"><h6>เลขบัตรประชาชน</h6></label>
+          <input id="id_number" type="text" required class="validate" />
+          <label><h6>คำนำหน้านาม</h6></label>
+           <select id="article" class="browser-default" required class="validate">
+            <option value="" disabled selected>กรุณาเลือกคำนำหน้านาม</option>
+            <option value="นาย">นาย</option>
+            <option value="นางสาว">นางสาว</option>
+            <option value="นาง">นาง</option>
+          </select>
+          <label><h6>ชื่อ-นามสกุล</h6></label>
+          <input id="name" type="text" required class="validate" />
+          
+          <!-- Start Submit Button -->
+          <button id="btn" class="btn waves-effect waves-light" type="submit">
+            ยืนยันการลงทะเบียน
+          </button>
+          <p id="error"></p>
+          <!-- End Submit Button -->
+        </form>
+      </div>
+      <!-- End Form Content -->
+
+      <!-- Start Table Content -->
+      <div id="result"></div>
+      <!-- End Table Content -->
+
+      <!-- Start Footer -->
+      <div id="footer" class="center-align">
+        <p>
+        Create By Management Information System
+          <!-- <br />
+          โทร. 095-826-3339 -->
+        </p>
+      </div>
+      <!-- End Footer -->
+    </div>
+    <!-- End Container -->
+
+    <!-- Compiled and minified JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+
+    <!-- Import autoNumeric -->
+    <script src="https://cdn.jsdelivr.net/npm/autonumeric@4.1.0"></script>
+
+    <!-- Integrating the LIFF SDK -->
+    <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+
+    <!-- Start Script For Get Form Values and Calculation -->
+    <script>
+      // Initialize LIFF
+      liff
+        .init({ liffId: "1656873590-p6MnndE3" })
+        .then(() => {
+          runApp();
+        })
+        .catch((err) => {
+          console.error(err.code, error.message);
+        });
+
+      // runApp();
+      function runApp() {
+        // Initialize AutoNumeric
+        // let car_price = new AutoNumeric("#carPrice", "integerPos");
+        // let down_paymentnew = new AutoNumeric("#downPayment", "integerPos");
+
+        // Listen for form submit
+        let form = document.getElementById("Form_Register");
+        form.addEventListener("submit", submitForm);
+
+        // Listen for check customer change
+        // document.querySelectorAll('input[name="type_register"]').forEach((customer) => {
+        //   customer.addEventListener("click", function (e) {
+        //     if (e.target.checked && e.target.value === "employee") {
+        //       document.getElementById("label_id").innerHTML = `
+        //       <h6>รหัสพนักงาน</h6>
+        //       `;
+        //     }
+        //   });
+        // });
+
+        // Function form submit
+        function submitForm(e) {
+          e.preventDefault();
+          // Get values and set to number type
+          let id_number = getInputValue("id_number");
+          let article = getInputValue("article");
+          let name = getInputValue("name");
+          let type_register = document.querySelectorAll('input[name="type_register"]');
+          let Type;
+          // customers.forEach((type_register) => {
+          //   if (type_register.checked) {
+          //     Type = type_register.value;
+          //     // console.log(customerType);
+          //   }
+          // });
+          var paragraph = document.getElementById("error");
+
+
+          // Reset form
+          form.reset();
+            console.log(liff.getContext().type);
+          // Rest AutoNumeric
+          // car_price.clear(true);
+          // down_paymentnew.clear(true);
+          let message = createFlexMessage(name);
+          console.log(JSON.stringify(message));
+          // Loan
+          // let loan = carPrice - downPayment;
+
+          // Calculation installment payment
+          // let resultCalculate = paymentCalculate(carYear, loan, customerType);
+          // console.log(resultCalculate);
+
+          // Sends messages on behalf of the user to the chat screen where the LIFF app is opened.
+          if (
+            liff.getContext().type !== "none" &&
+            liff.getContext().type !== "external"
+          ) {
+            // Create flex message
+            //let message = createFlexMessage(name);
+            const data = { userid: 'RM09R00054' };
+            console.log(JSON.stringify(data));
+            fetch('https://siservicesportal.slimupcenter.co.th/core/getcustomer', {
+              method: 'POST', // or 'PUT'
+              headers: {
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify(data),
+            })
+            .then((response) => {
+            // response.json()
+            liff
+              .sendMessages([
+  {
+    type: 'text',
+    text: 'Hello, World!'
+  }
+])
+              .then(() => {
+                liff.closeWindow();
+              })
+              .catch((err) => {
+                console.error(err.code, error.message);
+                paragraph.textContent += err.code;
+                paragraph.textContent += error.message;
+              });
+            // Send messages
+            
+          });
+        }
+          // else {
+          //   // Result table in browser
+          //   createResultTable(
+          //     carYear,
+          //     carPrice,
+          //     downPayment,
+          //     loan,
+          //     resultCalculate,
+          //     customerType
+          //   );
+          // }
+        }
+      }
+
+      // Function to get get form values
+      function getInputValue(id) {
+        return document.getElementById(id).value;
+      }
+
+      // Function interest calculation
+      function interestCalculation(loan, interestRate) {
+        let result = {};
+        Object.keys(interestRate).forEach((term) => {
+          // Calculate
+          let interest = loan * (interestRate[term] / 100) * (term / 12);
+          let loanIncludeInterest = loan + interest;
+          let installment = loanIncludeInterest / term;
+
+          result[term] = {
+            interest: numberToString(interest),
+            interestRate: interestRate[term],
+            loanIncludeInterest: numberToString(loanIncludeInterest),
+            installment: numberToString(installment),
+          };
+        });
+
+        return result;
+      }
+
+      // Function convert a number into a locale-specific numeric representation of the number
+      function numberToString(number) {
+        return number.toLocaleString("en-US", {
+          minimumFractionDigits: 0,
+          maximumFractionDigits: 0,
+        });
+      }
+      function createFlexMessage(name) {
+        // let carYearTxt = new Date().getFullYear() - carYear;
+        // let carPriceTxt = numberToString(carPrice);
+        // let downPaymentTxt = numberToString(downPayment);
+        // let loanTxt = numberToString(loan);
+
+        // if (customerType === "normal") {
+          // let interestRate36 = resultCalculate[36].interestRate;
+          // let installment36 = resultCalculate[36].installment;
+          // let interestRate48 = resultCalculate[48].interestRate;
+          // let installment48 = resultCalculate[48].installment;
+          // let interestRate60 = resultCalculate[60].interestRate;
+          // let installment60 = resultCalculate[60].installment;
+          // let interestRate72 = resultCalculate[72].interestRate;
+          // let installment72 = resultCalculate[72].installment;
+          // let interestRate84 = resultCalculate[84].interestRate;
+          // let installment84 = resultCalculate[84].installment;
+
+          // Using flex message simulator for json
+          let flexJson = {
+  "type": "bubble",
+  "hero": {
+    "type": "image",
+    "url": "https://www.kindpng.com/picc/m/550-5505432_registration-registration-png-transparent-png",
+    "size": "full",
+    "aspectRatio": "20:13",
+    "aspectMode": "cover",
+    "action": {
+      "type": "uri",
+      "uri": "http://linecorp.com/"
+    }
+  },
+  "body": {
+    "type": "box",
+    "layout": "vertical",
+    "contents": [
+      {
+        "type": "text",
+        "text": "ลงทะเบียนสำเร็จ",
+        "weight": "bold",
+        "size": "xl",
+        "color": "#3cb371"
+      },
+      {
+        "type": "box",
+        "layout": "vertical",
+        "margin": "lg",
+        "spacing": "sm",
+        "contents": [
+          {
+            "type": "box",
+            "layout": "baseline",
+            "spacing": "sm",
+            "contents": [
+              {
+                "type": "text",
+                "text": `สวัสดีคุณ ${name} \n ยินดีต้อนรับสู่ระบบ Slim Bot คุณสามารถเลือกใช้บริการต่างๆในเมนูด้านล่างได้เลย`,
+                "color": "#aaaaaa",
+                "size": "md",
+                "flex": 1,
+                "wrap": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "type": "box",
+    "layout": "vertical",
+    "spacing": "sm",
+    "contents": [
+      {
+        "type": "button",
+        "style": "primary",
+        "height": "sm",
+        "action": {
+          "type": "message",
+          "label": "Slim-Bot ทำอะไรได้บ้าง",
+          "text": "Slim-Bot"
+        }
+      },
+      {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [],
+        "margin": "sm"
+      }
+    ],
+    "flex": 0
+  }
+};
+
+          return [{ type: "flex", altText: "ลงทะเบียนสำเร็จ", contents: flexJson }];
+         
+        // else {
+        //   let interestRate48 = resultCalculate[48].interestRate;
+        //   let installment48 = resultCalculate[48].installment;
+        //   let interestRate60 = resultCalculate[60].interestRate;
+        //   let installment60 = resultCalculate[60].installment;
+        //   let interestRate72 = resultCalculate[72].interestRate;
+        //   let installment72 = resultCalculate[72].installment;
+
+        //   // Using flex message simulator for json
+        //   let flexJson = {
+        //     type: "bubble",
+        //     size: "giga",
+        //     body: {
+        //       type: "box",
+        //       layout: "vertical",
+        //       contents: [
+        //         {
+        //           type: "box",
+        //           layout: "horizontal",
+        //           contents: [
+        //             {
+        //               type: "text",
+        //               text: "P Auto 095-826-3339",
+        //               size: "xl",
+        //               color: "#0551c2ff",
+        //               weight: "bold",
+        //               align: "center",
+        //             },
+        //           ],
+        //         },
+        //         {
+        //           type: "separator",
+        //           margin: "lg",
+        //         },
+        //         {
+        //           type: "box",
+        //           layout: "horizontal",
+        //           contents: [
+        //             {
+        //               type: "box",
+        //               layout: "vertical",
+        //               contents: [
+        //                 {
+        //                   type: "text",
+        //                   text: "ปีจดทะเบียนรถยนต์",
+        //                   size: "md",
+        //                   weight: "bold",
+        //                 },
+        //               ],
+        //               width: "150px",
+        //             },
+        //             {
+        //               type: "box",
+        //               layout: "vertical",
+        //               contents: [
+        //                 {
+        //                   type: "text",
+        //                   text: `${carYearTxt}`,
+        //                   size: "md",
+        //                   weight: "bold",
+        //                   align: "end",
+        //                 },
+        //               ],
+        //             },
+        //           ],
+        //           margin: "lg",
+        //         },
+        //         {
+        //           type: "box",
+        //           layout: "horizontal",
+        //           contents: [
+        //             {
+        //               type: "box",
+        //               layout: "vertical",
+        //               contents: [
+        //                 {
+        //                   type: "text",
+        //                   text: "ราคารถยนต์",
+        //                   size: "md",
+        //                   weight: "bold",
+        //                 },
+        //               ],
+        //               width: "100px",
+        //             },
+        //             {
+        //               type: "box",
+        //               layout: "vertical",
+        //               contents: [
+        //                 {
+        //                   type: "text",
+        //                   text: `${carPriceTxt} บาท`,
+        //                   size: "md",
+        //                   weight: "bold",
+        //                   align: "end",
+        //                 },
+        //               ],
+        //             },
+        //           ],
+        //           margin: "lg",
+        //         },
+        //         {
+        //           type: "box",
+        //           layout: "horizontal",
+        //           contents: [
+        //             {
+        //               type: "box",
+        //               layout: "vertical",
+        //               contents: [
+        //                 {
+        //                   type: "text",
+        //                   text: "เงินดาวน์",
+        //                   size: "md",
+        //                   weight: "bold",
+        //                 },
+        //               ],
+        //               width: "100px",
+        //             },
+        //             {
+        //               type: "box",
+        //               layout: "vertical",
+        //               contents: [
+        //                 {
+        //                   type: "text",
+        //                   text: `${downPaymentTxt} บาท`,
+        //                   size: "md",
+        //                   weight: "bold",
+        //                   align: "end",
+        //                 },
+        //               ],
+        //             },
+        //           ],
+        //           margin: "lg",
+        //         },
+        //         {
+        //           type: "box",
+        //           layout: "horizontal",
+        //           contents: [
+        //             {
+        //               type: "box",
+        //               layout: "vertical",
+        //               contents: [
+        //                 {
+        //                   type: "text",
+        //                   text: "ยอดจัด",
+        //                   size: "lg",
+        //                   weight: "bold",
+        //                 },
+        //               ],
+        //               width: "100px",
+        //             },
+        //             {
+        //               type: "box",
+        //               layout: "vertical",
+        //               contents: [
+        //                 {
+        //                   type: "text",
+        //                   text: `${loanTxt} บาท`,
+        //                   size: "lg",
+        //                   weight: "bold",
+        //                   align: "end",
+        //                 },
+        //               ],
+        //             },
+        //           ],
+        //           margin: "lg",
+        //         },
+        //         {
+        //           type: "separator",
+        //           margin: "lg",
+        //         },
+        //         {
+        //           type: "box",
+        //           layout: "horizontal",
+        //           contents: [
+        //             {
+        //               type: "box",
+        //               layout: "vertical",
+        //               contents: [
+        //                 {
+        //                   type: "text",
+        //                   text: "ค่างวด",
+        //                   size: "md",
+        //                 },
+        //               ],
+        //             },
+        //           ],
+        //           margin: "lg",
+        //         },
+        //         {
+        //           type: "box",
+        //           layout: "horizontal",
+        //           contents: [
+        //             {
+        //               type: "box",
+        //               layout: "vertical",
+        //               contents: [
+        //                 {
+        //                   type: "text",
+        //                   text: `48 งวด (${interestRate48}%)`,
+        //                   size: "sm",
+        //                 },
+        //               ],
+        //               width: "110px",
+        //             },
+        //             {
+        //               type: "box",
+        //               layout: "vertical",
+        //               contents: [
+        //                 {
+        //                   type: "text",
+        //                   text: `${installment48} บาท`,
+        //                   size: "sm",
+        //                   align: "end",
+        //                   weight: "bold",
+        //                 },
+        //               ],
+        //             },
+        //           ],
+        //         },
+        //         {
+        //           type: "box",
+        //           layout: "horizontal",
+        //           contents: [
+        //             {
+        //               type: "box",
+        //               layout: "vertical",
+        //               contents: [
+        //                 {
+        //                   type: "text",
+        //                   text: `60 งวด (${interestRate60}%)`,
+        //                   size: "sm",
+        //                 },
+        //               ],
+        //               width: "110px",
+        //             },
+        //             {
+        //               type: "box",
+        //               layout: "vertical",
+        //               contents: [
+        //                 {
+        //                   type: "text",
+        //                   text: `${installment60} บาท`,
+        //                   size: "sm",
+        //                   align: "end",
+        //                   weight: "bold",
+        //                 },
+        //               ],
+        //             },
+        //           ],
+        //         },
+        //         {
+        //           type: "box",
+        //           layout: "horizontal",
+        //           contents: [
+        //             {
+        //               type: "box",
+        //               layout: "vertical",
+        //               contents: [
+        //                 {
+        //                   type: "text",
+        //                   text: `72 งวด (${interestRate72}%)`,
+        //                   size: "sm",
+        //                 },
+        //               ],
+        //               width: "110px",
+        //             },
+        //             {
+        //               type: "box",
+        //               layout: "vertical",
+        //               contents: [
+        //                 {
+        //                   type: "text",
+        //                   text: `${installment72} บาท`,
+        //                   size: "sm",
+        //                   align: "end",
+        //                   weight: "bold",
+        //                 },
+        //               ],
+        //             },
+        //           ],
+        //         },
+        //         {
+        //           type: "separator",
+        //           margin: "lg",
+        //         },
+        //         {
+        //           type: "text",
+        //           text:
+        //             "*ราคาค่างวดยังไม่รวม VAT\n*สำหรับพิจารณาข้อมูลเบื้องต้นไม่สามารถนำไปอ้างอิงในการซื้อขายได้",
+        //           size: "xxs",
+        //           weight: "bold",
+        //           margin: "lg",
+        //           align: "center",
+        //           color: "#e8505b",
+        //           wrap: true,
+        //         },
+        //       ],
+        //       spacing: "md",
+        //     },
+        //     footer: {
+        //       type: "box",
+        //       layout: "vertical",
+        //       contents: [
+        //         {
+        //           type: "button",
+        //           action: {
+        //             type: "uri",
+        //             label: "สอบถามเพิ่มเติม",
+        //             uri: "tel:0958263339",
+        //           },
+        //           style: "primary",
+        //         },
+        //       ],
+        //     },
+        //   };
+
+        //   return [{ type: "flex", altText: "คำนวณค่างวดรถ", contents: flexJson }];
+        // }
+      }
+    </script>
+  </body>
+</html>

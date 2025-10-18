@@ -1,0 +1,6 @@
+{
+    "require": {
+        "phpoffice/phpspreadsheet": "^1.19.0",
+        "jpgraph/jpgraph": "^4.0"
+    }
+}
